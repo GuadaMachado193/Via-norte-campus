@@ -1,0 +1,14 @@
+@import "tailwindcss";
+
+/* Tipografía de la marca */
+@theme {
+  --font-sans: "DM Sans", system-ui, sans-serif;
+}
+
+/* Scroll suave y espacio para el header fijo al saltar a un ancla */
+html {
+  scroll-behavior: smooth;
+}
+section[id] {
+  scroll-margin-top: 80px;
+}
