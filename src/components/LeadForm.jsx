@@ -7,9 +7,11 @@ import { sendToHubSpot } from '../lib/hubspot'
 const emptyForm = { first: '', last: '', email: '', phone: '', province: provinces[0] }
 
 const fieldClass = (hasError) =>
-  `w-full min-h-12 px-3.5 rounded-[10px] text-[15px] text-slate-900 bg-slate-50 border-[1.5px] outline-none focus:border-indigo-600 focus:ring-4 focus:ring-indigo-100 ${
-    hasError ? 'border-red-700' : 'border-slate-200'
+  `w-full min-h-12 px-3.5 rounded-none text-[15px] text-slate-900 bg-white border outline-none focus:outline-2 focus:outline-indigo-950 focus:border-indigo-950 ${
+    hasError ? 'border-red-700' : 'border-slate-300'
   }`
+
+const labelClass = 'text-xs font-bold uppercase tracking-[.08em] text-slate-700'
 
 function validate(form, program) {
   const errors = {}
@@ -46,7 +48,7 @@ export default function LeadForm({ type, program, onTypeChange, onProgramChange 
         email: form.email,
         phone: form.phone,
         state: form.province,
-        programa_de_interes: program, // [COMPLETAR] nombre interno de tu propiedad de programa
+        programa_de_interes: program,
       })
       setSent(true)
     } catch {
@@ -66,21 +68,21 @@ export default function LeadForm({ type, program, onTypeChange, onProgramChange 
   if (sent) {
     return (
       <div className="flex flex-col items-start gap-3.5" aria-live="polite">
-        <span className="flex size-14 items-center justify-center rounded-full bg-emerald-50 text-emerald-700">
+        <span className="flex size-13 items-center justify-center border-[1.5px] border-emerald-700 text-emerald-700">
           <Icon d={icons.check} size={28} strokeWidth={2.4} />
         </span>
-        <h2 className="m-0 text-[23px] font-extrabold">¡Gracias, {form.first}!</h2>
+        <h2 className="m-0 font-serif text-[26px] font-semibold text-indigo-950">¡Gracias, {form.first}!</h2>
         <p className="m-0 text-[15px] leading-relaxed text-slate-600">
           Recibimos tu interés en <strong className="text-slate-900">{program}</strong>. Una asesora te escribe al{' '}
           <strong className="text-slate-900">{form.phone}</strong> con el plan de estudios.
         </p>
-        <a className={`${btn.wa} w-full rounded-xl`} href={waLink(program)} target="_blank" rel="noopener noreferrer">
+        <a className={`${btn.wa} w-full`} href={waLink(program)} target="_blank" rel="noopener noreferrer">
           Escribir ahora por WhatsApp
         </a>
         <button
           type="button"
           onClick={reset}
-          className="min-h-11 cursor-pointer border-0 bg-transparent py-2.5 text-sm font-bold text-indigo-600"
+          className="min-h-11 cursor-pointer border-0 bg-transparent py-2.5 text-sm font-bold text-indigo-950 underline underline-offset-4"
         >
           Enviar otra consulta
         </button>
@@ -89,19 +91,19 @@ export default function LeadForm({ type, program, onTypeChange, onProgramChange 
   }
 
   return (
-    <form onSubmit={handleSubmit} noValidate className="flex flex-col gap-3.5">
-      <div className="flex flex-col gap-1.5">
-        <h2 className="m-0 text-[22px] font-extrabold tracking-tight">Recibí el plan de estudios</h2>
+    <form onSubmit={handleSubmit} noValidate className="flex flex-col gap-4">
+      <div className="flex flex-col gap-1.5 border-b border-slate-200 pb-3.5">
+        <h2 className="m-0 font-serif text-[26px] font-semibold text-indigo-950">Solicitá el plan de estudios</h2>
         <p className="m-0 text-sm text-slate-600">Una asesora de admisiones te contacta por WhatsApp.</p>
       </div>
 
       <div className="flex flex-wrap gap-3">
         <div className="flex flex-[1_1_160px] flex-col gap-1.5">
-          <label htmlFor="e-first" className="text-sm font-semibold">Nombre</label>
+          <label htmlFor="e-first" className={labelClass}>Nombre</label>
           <input id="e-first" type="text" autoComplete="given-name" value={form.first} onChange={update('first')} className={fieldClass(errors.name)} />
         </div>
         <div className="flex flex-[1_1_160px] flex-col gap-1.5">
-          <label htmlFor="e-last" className="text-sm font-semibold">Apellido</label>
+          <label htmlFor="e-last" className={labelClass}>Apellido</label>
           <input id="e-last" type="text" autoComplete="family-name" value={form.last} onChange={update('last')} className={fieldClass(errors.name)} />
         </div>
       </div>
@@ -109,21 +111,21 @@ export default function LeadForm({ type, program, onTypeChange, onProgramChange 
 
       <div className="flex flex-wrap gap-3">
         <div className="flex flex-[1_1_160px] flex-col gap-1.5">
-          <label htmlFor="e-email" className="text-sm font-semibold">Email</label>
+          <label htmlFor="e-email" className={labelClass}>Email</label>
           <input id="e-email" type="email" autoComplete="email" placeholder="tu@correo.com" value={form.email} onChange={update('email')} className={fieldClass(errors.email)} />
           {errors.email && <span className="text-[13px] text-red-700">{errors.email}</span>}
         </div>
         <div className="flex flex-[1_1_160px] flex-col gap-1.5">
-          <label htmlFor="e-phone" className="text-sm font-semibold">WhatsApp</label>
+          <label htmlFor="e-phone" className={labelClass}>WhatsApp</label>
           <input id="e-phone" type="tel" autoComplete="tel" inputMode="tel" placeholder="351 812 3456" value={form.phone} onChange={update('phone')} className={fieldClass(errors.phone)} />
           {errors.phone && <span className="text-[13px] text-red-700">{errors.phone}</span>}
         </div>
       </div>
 
       <fieldset className="m-0 border-0 p-0">
-        <legend className="mb-2 p-0 text-sm font-semibold">Tipo de programa</legend>
-        <div className="flex flex-wrap gap-2">
-          {programTypes.map((t) => {
+        <legend className={`mb-2 p-0 ${labelClass}`}>Nivel</legend>
+        <div className="flex border border-slate-300">
+          {programTypes.map((t, i) => {
             const on = type === t.id
             return (
               <button
@@ -131,9 +133,9 @@ export default function LeadForm({ type, program, onTypeChange, onProgramChange 
                 type="button"
                 aria-pressed={on}
                 onClick={() => onTypeChange(t.id)}
-                className={`flex min-h-13 min-w-[100px] flex-1 cursor-pointer flex-col rounded-[10px] border-[1.5px] px-3 py-2 text-left leading-tight ${
-                  on ? 'border-indigo-600 bg-indigo-50 text-indigo-700' : 'border-slate-200 bg-white text-slate-600'
-                }`}
+                className={`flex min-h-[54px] min-w-0 flex-1 cursor-pointer flex-col border-0 px-3 py-2 text-left leading-tight ${
+                  i > 0 ? 'border-l border-l-slate-300' : ''
+                } ${on ? 'bg-indigo-950 text-white' : 'bg-white text-slate-700'}`}
               >
                 <strong className="text-sm">{t.label}</strong>
                 <span className="text-xs opacity-80">{t.sub}</span>
@@ -144,7 +146,7 @@ export default function LeadForm({ type, program, onTypeChange, onProgramChange 
       </fieldset>
 
       <div className="flex flex-col gap-1.5">
-        <label htmlFor="e-prog" className="text-sm font-semibold">Programa</label>
+        <label htmlFor="e-prog" className={labelClass}>Programa</label>
         <select id="e-prog" value={program} onChange={(e) => onProgramChange(e.target.value)} className={`${fieldClass(errors.program)} cursor-pointer`}>
           <option value="">Seleccioná un programa</option>
           {programs[type].map((p) => (
@@ -155,7 +157,7 @@ export default function LeadForm({ type, program, onTypeChange, onProgramChange 
       </div>
 
       <div className="flex flex-col gap-1.5">
-        <label htmlFor="e-prov" className="text-sm font-semibold">Provincia</label>
+        <label htmlFor="e-prov" className={labelClass}>Provincia</label>
         <select id="e-prov" value={form.province} onChange={update('province')} className={`${fieldClass(false)} cursor-pointer`}>
           {provinces.map((p) => (
             <option key={p}>{p}</option>
@@ -164,19 +166,19 @@ export default function LeadForm({ type, program, onTypeChange, onProgramChange 
       </div>
 
       {sendError && (
-        <p role="alert" className="m-0 rounded-[10px] bg-red-50 px-3.5 py-2.5 text-sm text-red-700">
+        <p role="alert" className="m-0 border-l-4 border-red-700 bg-red-50 px-3.5 py-2.5 text-sm text-red-700">
           {sendError}
         </p>
       )}
       <button
         type="submit"
         disabled={sending}
-        className={`${btn.cta} mt-1 min-h-[54px] w-full rounded-xl text-base disabled:cursor-wait disabled:opacity-70`}
+        className={`${btn.cta} mt-1 min-h-[54px] w-full disabled:cursor-wait disabled:opacity-70`}
       >
         {sending ? 'Enviando…' : 'Quiero más información'}
       </button>
-      <p className="m-0 text-xs leading-normal text-slate-500">
-        Al enviar, aceptás los <a href="#" className="text-indigo-600">términos y condiciones</a> y el tratamiento de tus datos para que te contactemos.
+      <p className="m-0 text-xs leading-normal text-slate-600">
+        Al enviar, aceptás que una asesora te contacte por WhatsApp o email.
       </p>
     </form>
   )

@@ -1,6 +1,7 @@
 import Icon from './Icon'
 import { icons, waLink } from '../data/content'
 
+// Solapa recta de WhatsApp pegada al borde derecho de la pantalla
 export default function WhatsAppFloat({ program }) {
   return (
     <a
@@ -8,9 +9,10 @@ export default function WhatsAppFloat({ program }) {
       target="_blank"
       rel="noopener noreferrer"
       aria-label="Hablar por WhatsApp"
-      className="fixed right-6 bottom-6 z-20 flex size-15 items-center justify-center rounded-full bg-emerald-700 text-white shadow-[0_12px_28px_rgba(4,120,87,.4)] hover:bg-emerald-800"
+      className="fixed right-0 bottom-8 z-20 flex items-center gap-2.5 bg-emerald-700 px-4.5 py-3.5 text-[13px] font-bold uppercase tracking-[.08em] text-white no-underline hover:bg-emerald-800"
     >
-      <Icon d={icons.chat} size={28} />
+      <Icon d={icons.chat} size={20} />
+      WhatsApp
     </a>
   )
 }

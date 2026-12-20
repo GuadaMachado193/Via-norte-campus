@@ -1,4 +1,5 @@
 import { useState } from 'react'
+import TopBar from './components/TopBar'
 import Header from './components/Header'
 import Hero from './components/Hero'
 import AdmissionBand from './components/AdmissionBand'
@@ -29,6 +30,7 @@ export default function App() {
 
   return (
     <div className="font-sans text-slate-900 antialiased">
+      <TopBar />
       <Header />
       <main>
         <Hero type={type} program={program} onTypeChange={changeType} onProgramChange={setProgram} />

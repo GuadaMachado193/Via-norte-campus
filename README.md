@@ -26,10 +26,13 @@ Queda en la carpeta `dist/`.
 ```
 src/
 ├── App.jsx              Arma la página y guarda el programa elegido
-├── index.css            Tailwind + fuente DM Sans
+├── assets/              Logos y fotos de "Las más elegidas"
+├── lib/hubspot.js       Envío del formulario a HubSpot
+├── index.css            Tailwind + fuentes (Source Serif 4 y Public Sans)
 ├── data/content.js      TODOS los textos, programas, cifras y el número de WhatsApp
 └── components/
-    ├── Header.jsx       Barra de navegación
+    ├── TopBar.jsx       Barra superior con admisión, WhatsApp y email
+    ├── Header.jsx       Logos y navegación
     ├── Hero.jsx         Portada con el formulario
     ├── LeadForm.jsx     Formulario de captación (validación incluida)
     ├── AdmissionBand.jsx  Banda naranja "5 ingresos al año"
@@ -45,11 +48,13 @@ src/
     └── ui.js            Clases de botones compartidas
 ```
 
-## Pendientes (buscá `[COMPLETAR]` y `[CONFIRMAR]`)
+## Pendientes (pedir a Enovus / Vía Norte)
 
-- ~~Número de WhatsApp~~ listo (351 521-0450).
-- Envío del formulario a tu backend/CRM en `src/components/LeadForm.jsx` (`handleSubmit`).
-- PDF del plan de estudios del MBA en `src/components/Mba.jsx`.
-- Fotos de "Las más elegidas" en `src/components/Popular.jsx` (ponelas en `public/` o `src/assets/`).
-- Email, dirección y teléfono del footer.
-- Reconocimiento del título en Argentina (FAQ).
+- Política de privacidad (Ley 25.326) para el formulario.
+- Aranceles y formas de pago.
+- Fechas de los 5 ingresos 2027.
+- Planes de estudio en PDF de todas las carreras (van en `public/planes` y se listan en `studyPlans` de `src/data/content.js`).
+- Dirección física, si tienen.
+- Fuente de las cifras (91% empleabilidad, 94% satisfacción, +200.000 alumnos).
+- Redes sociales (pendiente conectar con Meta).
+- Portal ID y Form ID del HubSpot de la cuenta nueva (en `src/lib/hubspot.js`).

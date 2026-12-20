@@ -1,8 +1,16 @@
 // Todo el contenido de la landing en un solo lugar:
 // para cambiar textos, programas o cifras, editá este archivo.
 
+// Fotos de "Las más elegidas" (están en src/assets)
+import fotoProgramacion from '../assets/pop-programacion.jpg'
+import fotoAdministracion from '../assets/pop-administracion.jpg'
+import fotoLogistica from '../assets/pop-logistica.jpg'
+import fotoIa from '../assets/pop-ia.jpg'
+
 // Número de WhatsApp de admisiones: código de país 54 + 9 + 351 5210450
 export const WHATSAPP_NUMBER = '5493515210450'
+
+export const EMAIL = 'campusvianorte@gmail.com'
 
 export const waLink = (program) =>
   `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(
@@ -55,18 +63,18 @@ export const programTypes = [
 ]
 
 export const heroStats = [
-  { value: '91%', label: 'de empleabilidad', icon: icons.briefcase },
-  { value: '+200.000', label: 'alumnos por año en Grupo Enovus', icon: icons.users },
-  { value: '94%', label: 'de satisfacción', icon: icons.star },
-  { value: '5 ingresos', label: 'al año, cursada bimestral', icon: icons.calendar },
+  { value: '91%', label: 'de empleabilidad' },
+  { value: '+200.000', label: 'alumnos por año en Grupo Enovus' },
+  { value: '94%', label: 'de satisfacción' },
+  { value: '5', label: 'ingresos al año, cursada bimestral' },
 ]
 
 // Bloques de oferta académica. `theme` define los colores de cada bloque.
 export const blocks = [
   {
     type: 'associate',
-    step: '01',
-    tag: 'PREGRADO · ASSOCIATE · 2 AÑOS',
+    step: 'I',
+    tag: 'Pregrado · Associate',
     title: 'Tecnicaturas',
     text: 'La opción más corta para formarte en un oficio profesional y salir rápido al mercado laboral.',
     what: 'Una carrera de pregrado, práctica y enfocada en un área concreta. En EE.UU. equivale a un Associate Degree.',
@@ -76,8 +84,8 @@ export const blocks = [
   },
   {
     type: 'bachelor',
-    step: '02',
-    tag: 'GRADO · BACHELOR · 4 AÑOS',
+    step: 'II',
+    tag: 'Grado · Bachelor',
     title: 'Licenciaturas',
     text: 'La carrera universitaria completa para crecer profesionalmente sin dejar tu trabajo.',
     what: 'Una carrera de grado con formación integral en tu disciplina. En EE.UU. equivale a un Bachelor’s Degree.',
@@ -87,8 +95,8 @@ export const blocks = [
   },
   {
     type: 'mba',
-    step: '03',
-    tag: 'POSGRADO · MBA Y MAESTRÍAS',
+    step: 'III',
+    tag: 'Posgrado · Master',
     title: 'MBA y maestrías',
     text: 'Para liderar con visión global y aplicar la inteligencia artificial en los negocios.',
     what: 'Una especialización para quienes ya tienen un título de grado. El MBA dura 14 meses y es asincrónico.',
@@ -98,11 +106,12 @@ export const blocks = [
   },
 ]
 
+
 export const popular = [
-  { kind: 'Tecnicatura', name: 'Tecnicatura en Programación y Desarrollo', meta: '2 años · 1.400 h', photo: 'joven programando', type: 'associate', bg: 'bg-emerald-700' },
-  { kind: 'Licenciatura', name: 'Licenciatura en Administración de Empresas', meta: '4 años · 2.600 h', photo: 'estudiante con notebook', type: 'bachelor', bg: 'bg-indigo-600' },
-  { kind: 'Posgrado', name: 'MBA · Maestría en Administración de Negocios', meta: '14 meses · 100% online', photo: 'profesional en reunión', type: 'mba', bg: 'bg-indigo-950' },
-  { kind: 'Posgrado', name: 'Maestría en Inteligencia Artificial', meta: 'Posgrado · 100% online', photo: 'profesional con datos en pantalla', type: 'mba', bg: 'bg-indigo-700' },
+  { kind: 'Tecnicatura', name: 'Tecnicatura en Programación y Desarrollo', meta: '2 años · 1.400 h', type: 'associate', img: fotoProgramacion, alt: 'Joven programando frente a varias pantallas', pos: '62% 50%' },
+  { kind: 'Licenciatura', name: 'Licenciatura en Administración de Empresas', meta: '4 años · 2.600 h', type: 'bachelor', img: fotoAdministracion, alt: 'Profesional presentando una estrategia de negocios en una reunión', pos: '62% 30%' },
+  { kind: 'Tecnicatura', name: 'Tecnicatura en Logística', meta: '2 años · 1.400 h', type: 'associate', img: fotoLogistica, alt: 'Profesional de logística con casco en un puerto de contenedores', pos: '50% 20%' },
+  { kind: 'Posgrado', name: 'Maestría en Inteligencia Artificial', meta: 'Posgrado · 100% online', type: 'mba', img: fotoIa, alt: 'Estudiante trabajando con una notebook', pos: '35% 40%' },
 ]
 
 export const trust = [
@@ -122,18 +131,23 @@ export const groupStats = [
 ]
 
 export const mbaPillars = [
-  { n: '01', title: 'Liderazgo', text: 'Visión estratégica, pensamiento crítico, comunicación efectiva y gestión de equipos de alto rendimiento.' },
-  { n: '02', title: 'Estrategia', text: 'Decisiones basadas en datos y modelos de negocio eficientes, escalables y sostenibles.' },
-  { n: '03', title: 'Negocios en la era digital', text: 'Transformación digital, innovación y nuevas tecnologías con impacto real.' },
-  { n: '04', title: 'Finanzas y competitividad', text: 'Gestión de recursos y desempeño financiero para crecer con eficiencia y rentabilidad.' },
+  { n: 'i.', title: 'Liderazgo', text: 'Visión estratégica, pensamiento crítico, comunicación efectiva y gestión de equipos de alto rendimiento.' },
+  { n: 'ii.', title: 'Estrategia', text: 'Decisiones basadas en datos y modelos de negocio eficientes, escalables y sostenibles.' },
+  { n: 'iii.', title: 'Negocios en la era digital', text: 'Transformación digital, innovación y nuevas tecnologías con impacto real.' },
+  { n: 'iv.', title: 'Finanzas y competitividad', text: 'Gestión de recursos y desempeño financiero para crecer con eficiencia y rentabilidad.' },
 ]
 
 export const faqs = [
   { q: '¿Qué es Enovus University?', a: 'Es una universidad estadounidense licenciada en el estado de Utah, con programas 100% online y en español. Forma parte de Grupo Enovus, con más de 13 años en educación online.' },
-  { q: '¿Está acreditada?', a: 'Enovus University es una universidad nueva: está licenciada en Utah (EE.UU.) y tiene previsto iniciar su proceso de acreditación institucional en 2027. [CONFIRMAR: reconocimiento del título en Argentina].' },
-  { q: '¿Qué diferencia hay entre tecnicatura, licenciatura y posgrado?', a: 'La tecnicatura (Associate) es de pregrado: 2 años y 1.400 horas, más corta y aplicada. La licenciatura (Bachelor) es la carrera de grado completa: 4 años y 2.600 horas. El posgrado (MBA y maestrías) es para quienes ya tienen un título de grado.' },
+  { q: '¿El título tiene validez en Argentina?', a: 'Sí: podés revalidar el título en Argentina. Enovus University está licenciada en Utah (EE.UU.) y tiene previsto iniciar su proceso de acreditación institucional en 2027.' },
+  { q: '¿Qué diferencia hay entre tecnicatura, licenciatura y posgrado?', a: 'La tecnicatura (Associate) es de pregrado: 2 años y 1.400 horas reloj, y equivale a una tecnicatura universitaria. La licenciatura (Bachelor) es la carrera de grado completa: 4 años y 2.600 horas. El posgrado (MBA y maestrías) es para quienes ya tienen un título de grado.' },
+  { q: '¿Qué necesito para inscribirme?', a: 'Tener el secundario terminado. Para la inscripción te pedimos el DNI y el título y analítico del secundario. También es para vos si empezaste una carrera y no la pudiste terminar.' },
   { q: '¿Cuándo puedo empezar?', a: 'La Admisión 2027 tiene 5 ingresos al año y la cursada es bimestral, así que no tenés que esperar a marzo para empezar.' },
-  { q: '¿Cómo es la modalidad?', a: 'Es 100% online y en español, con cursada bimestral y modelos flexibles para que puedas estudiar y trabajar a la vez.' },
+  { q: '¿Cómo es la modalidad?', a: 'Es 100% online, en español y asincrónica: no hay horarios fijos. Cada año tiene 5 bimestres de 8 semanas, con videoclases, audioclases, infografías y material descargable, y un equipo de tutores te acompaña hasta que te recibís. Las evaluaciones son online (trabajos, tests y foros) y las tecnicaturas incluyen una práctica profesional y un trabajo final.' },
 ]
+
+// Planes de estudio en PDF: cuando estén todos, ponelos en public/planes y agregalos acá,
+// por ejemplo: 'Tecnicatura en Logística': '/planes/tecnicatura-en-logistica.pdf'
+export const studyPlans = {}
 
 export const provinces = ['Córdoba', 'Buenos Aires', 'CABA', 'Santa Fe', 'Mendoza', 'Tucumán', 'Otra provincia']

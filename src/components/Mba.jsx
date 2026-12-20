@@ -1,5 +1,5 @@
-import { btn } from './ui'
-import { mbaPillars } from '../data/content'
+import { btn, eyebrow, sectionTitle } from './ui'
+import { mbaPillars, programs } from '../data/content'
 
 const facts = [
   ['Duración', '14 meses'],
@@ -9,47 +9,51 @@ const facts = [
 
 export default function Mba({ onChoose }) {
   return (
-    <section id="mba" className="mx-auto flex max-w-[1200px] flex-wrap gap-12 px-5 py-22">
-      <div className="flex flex-[1_1_420px] flex-col gap-[18px]">
-        <span className="self-start rounded-full bg-amber-100 px-3 py-1.5 text-xs font-extrabold tracking-widest text-amber-800">
-          POSGRADOS
-        </span>
-        <h2 className="m-0 text-[clamp(32px,4vw,46px)] leading-[1.08] font-extrabold tracking-tight">El MBA que impulsa tu carrera</h2>
-        <p className="m-0 text-[17px] leading-relaxed text-slate-600">
+    <section id="mba" className="mx-auto flex max-w-[1200px] flex-wrap gap-14 px-6 py-24">
+      <div className="flex flex-[1_1_420px] flex-col gap-5">
+        <span className={eyebrow}>Posgrados</span>
+        <h2 className={sectionTitle}>El MBA que impulsa tu carrera</h2>
+        <p className="m-0 text-[17px] leading-[1.7] text-slate-600">
           Para profesionales de cualquier área que buscan liderar equipos, tomar decisiones basadas en datos y avanzar a
           roles de mayor responsabilidad, en su país o en el mundo.
         </p>
-        <div className="flex flex-wrap gap-2">
-          {['MBA', 'MBA en IA Aplicada', 'Maestría en Inteligencia Artificial'].map((tag) => (
-            <span key={tag} className="rounded-lg border border-slate-200 px-3 py-1.5 text-sm font-semibold">{tag}</span>
+        <ul className="m-0 flex list-none flex-col border-t border-slate-300 p-0">
+          {programs.mba.map((p) => (
+            <li key={p} className="border-b border-slate-300 py-3 text-[15px] font-semibold">
+              {p}
+            </li>
           ))}
-        </div>
-        <dl className="m-0 grid grid-cols-3 gap-3">
-          {facts.map(([label, value]) => (
-            <div key={label} className="rounded-2xl bg-indigo-50 p-4">
-              <dt className="text-[13px] font-bold text-indigo-700">{label}</dt>
-              <dd className="mt-1 ml-0 text-xl font-extrabold">{value}</dd>
+        </ul>
+        <dl className="m-0 grid grid-cols-3 border border-slate-300 bg-slate-50">
+          {facts.map(([label, value], i) => (
+            <div key={label} className={`px-4.5 py-4 ${i < 2 ? 'border-r border-slate-300' : ''}`}>
+              <dt className="text-[11px] font-bold uppercase tracking-[.14em] text-slate-600">{label}</dt>
+              <dd className="mt-1.5 ml-0 font-serif text-[22px] font-semibold text-indigo-950">{value}</dd>
             </div>
           ))}
         </dl>
         <div className="flex flex-wrap gap-3">
-          <a className={btn.primary} href="#inscripcion" onClick={() => onChoose('mba', 'MBA · Maestría en Administración de Negocios')}>
+          <a
+            className={btn.primary}
+            href="#inscripcion"
+            onClick={() => onChoose('mba', 'MBA · Maestría en Administración de Negocios')}
+          >
             Quiero info del MBA
           </a>
-          {/* [COMPLETAR] Link al PDF del plan de estudios */}
-          <a className={btn.outline} href="#">Descargar plan de estudios</a>
         </div>
       </div>
 
-      <div className="grid flex-[1.2_1_480px] grid-cols-[repeat(auto-fit,minmax(230px,1fr))] gap-3.5">
+      <ol className="m-0 flex flex-[1.15_1_460px] list-none flex-col border-t-2 border-indigo-950 p-0">
         {mbaPillars.map((m) => (
-          <div key={m.n} className="flex flex-col gap-2 rounded-2xl border border-slate-200 p-[22px]">
-            <span className="text-[13px] font-extrabold text-indigo-600">{m.n}</span>
-            <h3 className="m-0 text-lg font-extrabold">{m.title}</h3>
-            <p className="m-0 text-[15px] leading-relaxed text-slate-600">{m.text}</p>
-          </div>
+          <li key={m.n} className="flex gap-7 border-b border-slate-300 py-7">
+            <span className="w-12 flex-none font-serif text-[30px] leading-none font-normal text-indigo-700 italic">{m.n}</span>
+            <div className="flex flex-col gap-2">
+              <h3 className="m-0 font-serif text-[22px] font-semibold text-indigo-950">{m.title}</h3>
+              <p className="m-0 text-[15px] leading-[1.65] text-slate-700">{m.text}</p>
+            </div>
+          </li>
         ))}
-      </div>
+      </ol>
     </section>
   )
 }
