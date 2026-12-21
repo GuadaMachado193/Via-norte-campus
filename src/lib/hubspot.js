@@ -1,12 +1,12 @@
 // Envío de leads a un formulario de HubSpot con la Forms API (no necesita token).
 // Docs: https://developers.hubspot.com/docs/api/marketing/forms
 
-// ID de tu cuenta de HubSpot ("Vía norte campus")
-export const HUBSPOT_PORTAL_ID = '52351331'
+// ID de la cuenta de HubSpot de Campus Vía Norte
+export const HUBSPOT_PORTAL_ID = '52483784'
 
-// ID del formulario "Nuevo formulario en blanco". Se ve en la URL al editarlo en HubSpot:
-// app.hubspot.com/forms/52351331/editor/ESTE-ES-EL-ID/edit/form
-export const HUBSPOT_FORM_ID = '3bb15e21-a71f-477c-8f83-3d1caa3127e9'
+// ID del formulario de la landing. Se ve en la URL al editarlo en HubSpot:
+// app.hubspot.com/forms/52483784/editor/ESTE-ES-EL-ID/edit/form
+export const HUBSPOT_FORM_ID = 'b56f7a07-d3ec-459a-b2f6-56e02478ab80'
 
 // Lee la cookie de seguimiento de HubSpot (si tenés el script de tracking instalado)
 function getHutk() {

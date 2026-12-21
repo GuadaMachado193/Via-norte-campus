@@ -18,7 +18,7 @@ export default function Trust() {
           </p>
         </div>
 
-        <div className="grid grid-cols-[repeat(auto-fit,minmax(300px,1fr))] gap-x-10">
+        <div className="grid grid-cols-[repeat(auto-fit,minmax(min(300px,100%),1fr))] gap-x-10">
           {trust.map((t) => (
             <div key={t.title} className="flex gap-4.5 border-t border-slate-300 py-7">
               <span className="mt-0.5 flex-none text-indigo-700">
@@ -32,7 +32,7 @@ export default function Trust() {
           ))}
         </div>
 
-        <dl className="m-0 grid grid-cols-[repeat(auto-fit,minmax(200px,1fr))] bg-indigo-950 px-8">
+        <dl className="m-0 grid grid-cols-[repeat(auto-fit,minmax(min(200px,100%),1fr))] bg-indigo-950 px-8">
           {groupStats.map((g) => (
             <div key={g.label} className="flex flex-col gap-1.5 py-8 pr-6">
               <dt className="font-serif text-[44px] leading-none font-semibold text-amber-300">{g.value}</dt>

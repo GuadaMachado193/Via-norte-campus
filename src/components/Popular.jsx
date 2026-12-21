@@ -19,7 +19,7 @@ export default function Popular({ onChoose }) {
         </a>
       </div>
 
-      <div className="grid grid-cols-[repeat(auto-fit,minmax(240px,1fr))] gap-7">
+      <div className="grid grid-cols-[repeat(auto-fit,minmax(min(240px,100%),1fr))] gap-7">
         {popular.map((p) => (
           <a
             key={p.name}

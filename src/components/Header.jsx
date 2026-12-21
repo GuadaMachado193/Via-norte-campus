@@ -1,4 +1,3 @@
-import { btn } from './ui'
 import logoViaNorte from '../assets/logo-via-norte.png'
 import logoEnovus from '../assets/logo-enovus.png'
 
@@ -14,18 +13,18 @@ export default function Header() {
     <header className="sticky top-0 z-10 border-b border-slate-300 bg-white">
       <nav
         aria-label="Principal"
-        className="mx-auto flex max-w-[1200px] flex-wrap items-center justify-between gap-x-8 gap-y-3 px-6 py-3"
+        className="mx-auto flex max-w-[1200px] items-center justify-between gap-x-3 gap-y-3 md:gap-x-8 px-4 py-2.5 sm:px-6 sm:py-3 md:flex-wrap"
       >
         <a
           href="#inicio"
           aria-label="Campus Vía Norte en alianza con Enovus University, ir al inicio"
-          className="flex items-center gap-5 no-underline"
+          className="flex flex-none items-center gap-3 no-underline sm:gap-5"
         >
-          <img src={logoViaNorte} alt="Campus Vía Norte" className="block h-[60px] w-auto" />
-          <span aria-hidden="true" className="h-11 w-px bg-slate-300" />
-          <span className="flex flex-col gap-1">
-            <span className="text-[10px] font-semibold uppercase tracking-[.16em] text-slate-600">En alianza con</span>
-            <img src={logoEnovus} alt="Enovus University" className="block h-8 w-auto" />
+          <img src={logoViaNorte} alt="Campus Vía Norte" className="block h-11 w-auto sm:h-[60px]" />
+          <span aria-hidden="true" className="h-9 w-px bg-slate-300 sm:h-11" />
+          <span className="flex flex-col gap-1 whitespace-nowrap">
+            <span className="text-[9px] font-semibold uppercase tracking-[.12em] text-slate-600 sm:text-[10px] sm:tracking-[.16em]">En alianza con</span>
+            <img src={logoEnovus} alt="Enovus University" className="block h-6 w-auto sm:h-8" />
           </span>
         </a>
 
@@ -41,7 +40,7 @@ export default function Header() {
           ))}
         </div>
 
-        <a href="#inscripcion" className={`${btn.cta} min-h-11`}>
+        <a href="#inscripcion" className="inline-flex min-h-11 flex-none items-center justify-center rounded-none border-[1.5px] border-orange-700 bg-orange-700 px-3 text-xs font-bold uppercase tracking-[.06em] text-white no-underline transition-colors hover:border-orange-800 hover:bg-orange-800 min-[360px]:px-4 min-[360px]:text-sm sm:px-6.5">
           Inscribite
         </a>
       </nav>

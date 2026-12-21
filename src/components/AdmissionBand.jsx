@@ -10,7 +10,7 @@ export default function AdmissionBand() {
   return (
     <section id="admision" className="bg-orange-700 text-white">
       <div className="mx-auto flex max-w-[1200px] flex-wrap items-stretch gap-x-14 gap-y-8 px-6 py-16">
-        <div className="flex flex-none items-center gap-5 border-r border-white/35 pr-14">
+        <div className="flex flex-none items-center gap-5 sm:border-r sm:border-white/35 sm:pr-14">
           <span aria-hidden="true" className="font-serif text-[132px] leading-[.8] font-semibold">
             5
           </span>
@@ -24,7 +24,7 @@ export default function AdmissionBand() {
           <h2 className="m-0 font-serif text-[34px] leading-tight font-semibold">
             Empezás cuando quieras, sin esperar a marzo
           </h2>
-          <ol className="m-0 grid list-none grid-cols-[repeat(auto-fit,minmax(200px,1fr))] gap-x-7 gap-y-5 p-0">
+          <ol className="m-0 grid list-none grid-cols-[repeat(auto-fit,minmax(min(200px,100%),1fr))] gap-x-7 gap-y-5 p-0">
             {points.map((p) => (
               <li key={p.title} className="flex flex-col gap-1.5 border-t-2 border-white pt-3.5">
                 <strong className="text-[15px]">{p.title}</strong>

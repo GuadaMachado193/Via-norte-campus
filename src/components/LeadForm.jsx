@@ -1,8 +1,9 @@
 import { useState } from 'react'
 import Icon from './Icon'
 import { btn } from './ui'
-import { icons, programs, programTypes, provinces, waLink } from '../data/content'
+import { areaByProgram, icons, levelByType, programs, programTypes, provinces, waLink } from '../data/content'
 import { sendToHubSpot } from '../lib/hubspot'
+import { trackMeta } from '../lib/metaPixel'
 
 const emptyForm = { first: '', last: '', email: '', phone: '', province: provinces[0] }
 
@@ -49,7 +50,10 @@ export default function LeadForm({ type, program, onTypeChange, onProgramChange 
         phone: form.phone,
         state: form.province,
         programa_de_interes: program,
+        nivel_de_interes: levelByType[type],
+        area_academica_de_interes: areaByProgram[program],
       })
+      trackMeta('Lead', { content_name: program })
       setSent(true)
     } catch {
       setSendError('No pudimos enviar tus datos. Probá de nuevo o escribinos por WhatsApp.')
@@ -76,7 +80,7 @@ export default function LeadForm({ type, program, onTypeChange, onProgramChange 
           Recibimos tu interés en <strong className="text-slate-900">{program}</strong>. Una asesora te escribe al{' '}
           <strong className="text-slate-900">{form.phone}</strong> con el plan de estudios.
         </p>
-        <a className={`${btn.wa} w-full`} href={waLink(program)} target="_blank" rel="noopener noreferrer">
+        <a className={`${btn.wa} w-full`} href={waLink(program)} target="_blank" rel="noopener noreferrer" onClick={() => trackMeta('Contact')}>
           Escribir ahora por WhatsApp
         </a>
         <button
@@ -124,8 +128,8 @@ export default function LeadForm({ type, program, onTypeChange, onProgramChange 
 
       <fieldset className="m-0 border-0 p-0">
         <legend className={`mb-2 p-0 ${labelClass}`}>Nivel</legend>
-        <div className="flex border border-slate-300">
-          {programTypes.map((t, i) => {
+        <div className="grid grid-cols-1 divide-y divide-slate-300 border border-slate-300 min-[400px]:grid-cols-3 min-[400px]:divide-x min-[400px]:divide-y-0">
+          {programTypes.map((t) => {
             const on = type === t.id
             return (
               <button
@@ -133,11 +137,11 @@ export default function LeadForm({ type, program, onTypeChange, onProgramChange 
                 type="button"
                 aria-pressed={on}
                 onClick={() => onTypeChange(t.id)}
-                className={`flex min-h-[54px] min-w-0 flex-1 cursor-pointer flex-col border-0 px-3 py-2 text-left leading-tight ${
-                  i > 0 ? 'border-l border-l-slate-300' : ''
-                } ${on ? 'bg-indigo-950 text-white' : 'bg-white text-slate-700'}`}
+                className={`flex min-h-12 min-w-0 cursor-pointer items-baseline justify-between gap-2 border-0 px-3 py-2 text-left leading-tight min-[400px]:min-h-[54px] min-[400px]:flex-col min-[400px]:items-start min-[400px]:justify-center min-[400px]:gap-0 min-[400px]:px-2 ${
+                  on ? 'bg-indigo-950 text-white' : 'bg-white text-slate-700'
+                }`}
               >
-                <strong className="text-sm">{t.label}</strong>
+                <strong className="text-[13px]">{t.label}</strong>
                 <span className="text-xs opacity-80">{t.sub}</span>
               </button>
             )

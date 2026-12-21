@@ -4,7 +4,7 @@ import { heroStats } from '../data/content'
 export default function Hero(formProps) {
   return (
     <section id="inicio" className="border-b-4 border-amber-300 bg-indigo-950 text-white">
-      <div className="mx-auto flex max-w-[1200px] flex-wrap items-start gap-14 px-6 pt-18 pb-20">
+      <div className="mx-auto flex max-w-[1200px] flex-wrap items-start gap-14 px-5 pt-14 pb-20 sm:px-6 sm:pt-18">
         <div className="flex min-w-0 flex-[1_1_520px] flex-col gap-7">
           <div className="flex items-center gap-3.5">
             <span aria-hidden="true" className="h-px w-10 bg-amber-300" />
@@ -19,7 +19,7 @@ export default function Hero(formProps) {
             Tecnicaturas, licenciaturas y posgrados de Enovus University, universidad licenciada en el estado de Utah
             (EE.UU.). 100% online y en español: estudiá desde Argentina sin dejar de trabajar.
           </p>
-          <dl className="m-0 mt-2 grid max-w-[620px] grid-cols-[repeat(auto-fit,minmax(130px,1fr))] border-t border-white/20">
+          <dl className="m-0 mt-2 grid max-w-[620px] grid-cols-[repeat(auto-fit,minmax(min(130px,100%),1fr))] border-t border-white/20">
             {heroStats.map((s) => (
               <div key={s.label} className="mr-3.5 border-r border-white/15 pt-5 pr-3.5">
                 <dt className="font-serif text-[28px] leading-none font-semibold text-white">{s.value}</dt>
@@ -31,7 +31,7 @@ export default function Hero(formProps) {
 
         <div
           id="inscripcion"
-          className="min-w-0 max-w-[460px] flex-[1_1_400px] border-t-4 border-amber-300 bg-white p-8 text-slate-900"
+          className="min-w-0 max-w-[460px] flex-[1_1_320px] border-t-4 border-amber-300 bg-white p-5 text-slate-900 sm:p-8"
         >
           <LeadForm {...formProps} />
         </div>

@@ -8,7 +8,7 @@ export default function Footer() {
   return (
     <footer className="bg-slate-900 text-slate-300">
       <div className="mx-auto flex max-w-[1200px] flex-col gap-9 px-6 pt-14 pb-7">
-        <div className="grid grid-cols-[repeat(auto-fit,minmax(220px,1fr))] gap-8">
+        <div className="grid grid-cols-[repeat(auto-fit,minmax(min(220px,100%),1fr))] gap-8">
           <div className="flex flex-col gap-4.5">
             <div className="flex items-center gap-4.5">
               <img src={logoViaNorte} alt="Campus Vía Norte" className="block h-16 w-auto" />

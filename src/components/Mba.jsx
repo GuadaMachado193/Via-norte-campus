@@ -24,9 +24,9 @@ export default function Mba({ onChoose }) {
             </li>
           ))}
         </ul>
-        <dl className="m-0 grid grid-cols-3 border border-slate-300 bg-slate-50">
-          {facts.map(([label, value], i) => (
-            <div key={label} className={`px-4.5 py-4 ${i < 2 ? 'border-r border-slate-300' : ''}`}>
+        <dl className="m-0 grid grid-cols-1 divide-y divide-slate-300 border border-slate-300 bg-slate-50 min-[440px]:grid-cols-3 min-[440px]:divide-x min-[440px]:divide-y-0">
+          {facts.map(([label, value]) => (
+            <div key={label} className="px-4.5 py-4">
               <dt className="text-[11px] font-bold uppercase tracking-[.14em] text-slate-600">{label}</dt>
               <dd className="mt-1.5 ml-0 font-serif text-[22px] font-semibold text-indigo-950">{value}</dd>
             </div>

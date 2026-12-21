@@ -1,5 +1,6 @@
 import { btn } from './ui'
 import { waLink } from '../data/content'
+import { trackMeta } from '../lib/metaPixel'
 
 export default function FinalCta({ program }) {
   return (
@@ -17,7 +18,7 @@ export default function FinalCta({ program }) {
           <a className={btn.white} href="#inscripcion">
             Inscribirme
           </a>
-          <a className={btn.wa} href={waLink(program)} target="_blank" rel="noopener noreferrer">
+          <a className={btn.wa} href={waLink(program)} target="_blank" rel="noopener noreferrer" onClick={() => trackMeta('Contact')}>
             Hablar con una asesora
           </a>
         </div>

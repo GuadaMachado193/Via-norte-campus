@@ -56,6 +56,28 @@ export const programs = {
   ],
 }
 
+// Datos que se mandan a HubSpot. Los textos tienen que coincidir EXACTAMENTE
+// con las opciones de los desplegables del formulario en HubSpot.
+export const levelByType = {
+  associate: 'Tecnicatura',
+  bachelor: 'Licenciatura',
+  mba: 'Posgrado',
+}
+
+export const areaByProgram = {
+  'Tecnicatura en Administración': 'Administración y Negocios',
+  'Tecnicatura en Informática': 'Tecnología e Informática',
+  'Tecnicatura en Programación y Desarrollo': 'Tecnología e Informática',
+  'Tecnicatura en Logística': 'Logística',
+  'Tecnicatura en Trabajo Social': 'Trabajo Social',
+  'Licenciatura en Administración de Empresas': 'Administración y Negocios',
+  'Licenciatura en Informática': 'Tecnología e Informática',
+  'Licenciatura en Trabajo Social': 'Trabajo Social',
+  'MBA · Maestría en Administración de Negocios': 'Administración y Negocios',
+  'MBA en Inteligencia Artificial Aplicada': 'Inteligencia Artificial',
+  'Maestría en Inteligencia Artificial': 'Inteligencia Artificial',
+}
+
 export const programTypes = [
   { id: 'associate', label: 'Tecnicatura', sub: '2 años' },
   { id: 'bachelor', label: 'Licenciatura', sub: '4 años' },
